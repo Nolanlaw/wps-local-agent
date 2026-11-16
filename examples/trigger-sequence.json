@@ -1,0 +1,42 @@
+{
+  "name": "wps_ppt_saved_animation",
+  "operation": "add_triggered_sequence",
+  "params": {
+    "operation": "add_triggered_sequence",
+    "file_path": "C:/path/presentation.pptx",
+    "output_path": "C:/path/interactive.pptx",
+    "slide_index": 1,
+    "trigger_shape": "START",
+    "steps": [
+      {
+        "id": "intro",
+        "shape_name": "INTRO",
+        "duration_ms": 500
+      },
+      {
+        "id": "left",
+        "shape_name": "LEFT",
+        "duration_ms": 500,
+        "after": [
+          "intro"
+        ]
+      },
+      {
+        "id": "right",
+        "shape_name": "RIGHT",
+        "duration_ms": 850,
+        "after": [
+          "intro"
+        ]
+      },
+      {
+        "id": "final",
+        "shape_name": "FINAL",
+        "after": [
+          "left",
+          "right"
+        ]
+      }
+    ]
+  }
+}
