@@ -80,8 +80,10 @@ _ACTIVE = {State.APPLYING, State.STAGED, State.VERIFIED}
 
 
 class Ledger:
-    def __init__(self, path: Path | str):
+    def __init__(self, path: Path | str, *, initialize=True):
         self.path = Path(path).resolve()
+        if not initialize:
+            return
         with closing(self._connect()) as db:
             if db.execute("PRAGMA journal_mode=WAL").fetchone()[0] != "wal":
                 raise RuntimeError("SQLite could not enable WAL mode")

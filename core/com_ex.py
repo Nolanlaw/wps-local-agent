@@ -80,6 +80,12 @@ def _pywin32_source(source):
     fields = getattr(source, "__dict__", {})
     if "_oleobj_" in fields:
         return fields["_oleobj_"]
+    # A pywin32 makepy coclass holds an underlying dispatch wrapper. Its
+    # forwarding _oleobj_ property does not appear in the coclass dictionary.
+    if "_dispobj_" in fields:
+        dispatch = getattr(fields["_dispobj_"], "_oleobj_", None)
+        if isinstance(dispatch, pythoncom.TypeIIDs[pythoncom.IID_IDispatch]):
+            return dispatch
 
     from ctypes import cast, c_void_p
     from comtypes import IUnknown

@@ -32,8 +32,8 @@ class TemporaryFiles(unittest.TestCase):
 
 class CleanRoomTests(unittest.TestCase):
     def test_no_legacy_imports_or_distribution_requirement(self):
-        files = [ROOT / "wps_saved_presentation.py"]
-        for directory in ("core", "verify", "tests/p0_probes"):
+        files = [ROOT / "wps_saved_presentation.py", ROOT / "wps_core_mcp.py"]
+        for directory in ("core", "ir", "writer", "spreadsheet", "presentation", "ofd", "verify", "tests/p0_probes"):
             files.extend((ROOT / directory).rglob("*.py"))
         violations = []
         for path in files:
@@ -51,7 +51,10 @@ class CleanRoomTests(unittest.TestCase):
             line.split("==")[0] for line in (ROOT / "requirements-core.txt").read_text(encoding="utf-8").splitlines()
             if line and not line.startswith("#")
         ]
-        self.assertCountEqual(direct, ["lxml", "mcp", "pillow", "pydantic", "python-pptx", "pywin32", "comtypes"])
+        self.assertCountEqual(direct, [
+            "lxml", "mcp", "pillow", "pydantic", "python-pptx", "pywin32", "comtypes",
+            "python-docx", "openpyxl", "xlsxwriter",
+        ])
 
     def _isolated(self, script):
         result = subprocess.run(
