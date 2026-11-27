@@ -13,8 +13,9 @@ from anyio import to_thread
 from lxml.etree import LxmlError
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.mcpserver.tools import Tool
 from mcp.types import CallToolResult, ImageContent, TextContent
-from pydantic import ValidationError
+from pydantic import ConfigDict, ValidationError, create_model
 
 from core.handoff import Handoff, PlanFailure
 from core.native_host import ATTESTED_BUILD, HostFailure, installed_wps
@@ -68,20 +69,21 @@ async def _thread(function, *args, **kwargs):
 def build_server(root):
     service = Handoff(root)
     scope = service.scope
-    server = MCPServer(
-        "wps-core",
-        version="2.3.0",
-        instructions=(
-            "Discover operations by Chinese or English terms. Request one operation schema by its exact name. "
-            "Paths refer to the local root reported by wps_status. Use new output filenames. "
-            "Every write has a stable operation_key. One plan can use outputs of earlier operations. "
-            "Reference local CSV or JSON in the operation parameters for large datasets. "
-            "expected_revision refers to the WAL job revision (0 for a new key). "
-            "Use wps_inspect and wps_verify_and_preview to reopen and check the saved artifact."
-        ),
-    )
+    tools = []
 
-    @server.tool(annotations=READ)
+    def register(annotations):
+        def decorate(function):
+            tool = Tool.from_function(function, annotations=annotations)
+            # Use the same closed model for dispatch and for the advertised schema.
+            base = tool.fn_metadata.arg_model
+            arguments = create_model(base.__name__, __base__=base, __config__=ConfigDict(extra="forbid"))
+            tool.fn_metadata.arg_model = arguments
+            tool.parameters = arguments.model_json_schema(by_alias=True)
+            tools.append(tool)
+            return function
+        return decorate
+
+    @register(READ)
     def wps_status() -> CallToolResult:
         """Report the local root, operation counts and installed native build evidence."""
         native = {}
@@ -97,7 +99,7 @@ def build_server(root):
                 "native_export_policy": {"et_ofd": "disabled", "wpp_locked": "disabled",
                                          "writer_ofd_save_format": 25, "writer_pdf_export_format": 17}})
 
-    @server.tool(annotations=READ)
+    @register(READ)
     async def wps_discover_ops(query: str = "", component: Literal["writer", "et", "wpp", "ofd"] | None = None,
                                operation: str | None = None, offset: int = 0, limit: int = 12,
                                language: Literal["zh", "en"] = "zh", compatibility: bool = False) -> CallToolResult:
@@ -105,7 +107,7 @@ def build_server(root):
         return await _thread(discover, query=query, component=component, operation=operation,
                              offset=offset, limit=limit, language=language, compatibility=compatibility)
 
-    @server.tool(annotations=READ)
+    @register(READ)
     async def wps_inspect(path: str, view: Literal["default", "animations", "masters", "combo_chart",
                                                   "revisions", "comments", "features", "pivots",
                                                   "smartart", "notes"] = "default",
@@ -153,7 +155,7 @@ def build_server(root):
 
         return await _thread(inspect)
 
-    @server.tool(annotations=WRITE)
+    @register(WRITE)
     async def wps_execute_op(operation: WpsOperation, operation_key: OperationKey | None = None,
                              expected_revision: int | None = None) -> CallToolResult:
         """Read one scoped saved file or run a write with a stable operation key."""
@@ -163,12 +165,12 @@ def build_server(root):
         return await _thread(lambda: service.apply(WpsOpPlan(
             operation_key=operation_key, operations=[operation], expected_revision=expected_revision)))
 
-    @server.tool(annotations=WRITE)
+    @register(WRITE)
     async def wps_apply_plan(plan: WpsOpPlan) -> CallToolResult:
         """Stage ordered operations, optionally resume checkpoints, and publish verified files with a WAL receipt."""
         return await _thread(service.apply, plan)
 
-    @server.tool(annotations=READ)
+    @register(READ)
     async def wps_verify_and_preview(path: str, baseline: str | None = None, options: dict | None = None,
                                      font_file: str | None = None, page_images: list[str] | None = None,
                                      columns: int = 3, start_page: int = 1) -> CallToolResult:
@@ -193,19 +195,31 @@ def build_server(root):
 
         return await _thread(verify)
 
-    @server.tool(annotations=READ)
+    @register(READ)
     async def wps_job_status(operation_key: OperationKey, offset: int = 0, limit: int = 50,
                              artifact_offset: int = 0, artifact_limit: int = 100) -> CallToolResult:
         """Read job state and page through the journal or published artifacts."""
         return await _thread(service.status, operation_key, offset=offset, limit=limit,
                              artifact_offset=artifact_offset, artifact_limit=artifact_limit)
 
-    @server.tool(annotations={**WRITE, "destructiveHint": True})
+    @register({**WRITE, "destructiveHint": True})
     async def wps_job_cancel(operation_key: OperationKey) -> CallToolResult:
         """Cancel an accepted job or request cancellation at the next safe stage boundary."""
         return await _thread(service.cancel, operation_key)
 
-    return server
+    return MCPServer(
+        "wps-core",
+        version="2.3.0",
+        tools=tools,
+        instructions=(
+            "Discover operations by Chinese or English terms. Request one operation schema by its exact name. "
+            "Paths refer to the local root reported by wps_status. Use new output filenames. "
+            "Every write has a stable operation_key. One plan can use outputs of earlier operations. "
+            "Reference local CSV or JSON in the operation parameters for large datasets. "
+            "expected_revision refers to the WAL job revision (0 for a new key). "
+            "Use wps_inspect and wps_verify_and_preview to reopen and check the saved artifact."
+        ),
+    )
 
 
 if __name__ == "__main__":

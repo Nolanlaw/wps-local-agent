@@ -1,29 +1,49 @@
 # WPS Local Agent
 
-在 Windows 上通过 MCP 调用 WPS Writer、表格和演示。Agent 可先搜索工具，再读取某个操作的参数，最后执行。
+[简体中文](README.zh-CN.md) · [MCP client setup](docs/MCP_CLIENTS.md) · [Architecture and verification](docs/ARCHITECTURE.md)
 
-## 安装
+WPS Local Agent exposes editable Writer, ET, WPP and OFD workflows through local MCP stdio. The core works with saved files, and uses Windows WPS automation for operations such as field refresh and host export when the installed build has the required capability evidence.
 
-需要可正常使用的桌面 WPS、对应的 Windows COM 组件与 64 位 Python 3.12。在仓库目录执行：
+## Install the core on Windows
+
+Use 64-bit Python 3.12. Install desktop WPS when you need native refresh, recalculation or export.
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-core.txt
 ```
 
-在 MCP 客户端加入 stdio 服务器，`command` 指向这个虚拟环境的 Python 绝对路径，`args` 填 `["-X", "utf8", "-B", "C:/path/wps_compact_mcp.py"]`。用 `wps_get_capabilities` 查看本机组件，再经 `wps_search_tools`、`wps_describe_tool` 和 `wps_execute_tool` 调用。执行参数填在 `params` 字段。
+Create a work directory for your inputs and outputs. Set the MCP client's command to the absolute path of `.venv/Scripts/python.exe` and use these arguments with your own absolute paths.
 
-## 演示和办公工作流
+```json
+["-X", "utf8", "-B", "C:/WPSCore/wps_core_mcp.py", "--root", "C:/WPSWork"]
+```
 
-- `wps_ppt_saved_animation/add_triggered_sequence` 为一个按钮创建一组淡入，用 `id` 和 `after` 表达前置关系。保存后的动画是可编辑的 WPS PPTX 原生效果及计时。依赖被换算为延迟，后续修改前置效果时重新调用可生成对应的延迟。
-- `wps_ppt_saved_animation/copy_trigger_group` 将一个已保存的按钮触发组复制给另一组命名对象，并为组内时间节点、引用和对象生成新的映射。依赖外部节点的组、段落或 SmartArt 专有计时需要专门处理。
-- `wps_ppt_saved_navigation/set_link` 给按钮写入指向同文件任意幻灯片的原生链接。用 WPS 放映实测了从第一页跳到第三页。
-- `wps_ppt_saved_chart/add_editable` 创建带内嵌工作簿的可编辑原生图表。Writer 有修订、批注和邮件合并，ET 有数据、公式、图表和透视表操作。
+1. Call `wps_status` to confirm the root and installed Writer and ET builds.
+2. Search in English or Chinese with `wps_discover_ops`. Request the exact operation name to retrieve its parameter schema.
+3. Run a single operation with `wps_execute_op` or pass an ordered `WpsOpPlan` to `wps_apply_plan`. Give each write a stable operation key. Use separate output paths and reference local CSV or JSON for large tables.
+4. Reopen the output through `wps_inspect` and use `wps_verify_and_preview` for format-specific checks. Use `wps_job_status` to read the saved job receipt.
 
-在 WPS 12.1.0.29690 做了真实放映，两个按钮各播放四个效果，两条并行分支之后才出现最后的效果。另存后保留 8 个效果的对象、延迟和触发归属。
+[Four client templates and protocol checks](docs/MCP_CLIENTS.md) · [WpsOpPlan examples](ir/WpsOpPlan.md)
 
-- [WPS 社区原生动画案例](https://bbs.wps.cn/topic/27942)
-- [WPS 多触发器说明](https://plus.wps.cn/blog/p121781.html)
-- [上游 wps-mcp](https://github.com/ELDment/wps-mcp)
+## Release profiles
 
-依赖 `wps-mcp` 按其 AGPL-3.0-only 许可安装。WPS 应用由用户安装。
+| Profile | Dependencies and entry point | Use |
+| --- | --- | --- |
+| Core | `requirements-core.txt` and `wps_core_mcp.py` | Standalone new installations. The observed runtime closure contains zero AGPL declarations. [SPDX inventory](SBOM-core.json) |
+| Archived `legacy-compat` | `requirements.txt` and the preserved `wps_compact_mcp.py`, `wps_server.py` and `wps_saved_presentation.py` modules | Existing integrations use a separate environment with `wps-mcp==2026.10.30` under AGPL-3.0-only. [Upstream package](https://github.com/ELDment/wps-mcp) |
+
+## Run WpsProBench
+
+WpsProBench contains 30 bilingual professional office tasks with generated inputs and saved-artifact grading. The benchmark exercises document structure, revisions, spreadsheet types and formulas, editable presentation assets, OFD declarations and recovery after an interrupted publication. The report includes per-task outcomes, P50/P95 latency, audited opaque OPC part counts and the core dependency license result.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+& $python -B benchmarks/wps_pro_bench.py --list
+& $python -B benchmarks/wps_pro_bench.py --output "$env:TEMP/wps_pro_bench_smoke.json"
+& $python -B scripts/generate_sbom.py --check
+& $python -m pip install pytest
+& $python -B -m pytest -q -p no:cacheprovider
+```
+
+Use `--case WP03` to rerun the embedded-workbook chart scenario by itself. The CLI writes a JSON report even when a case fails and returns a nonzero exit code. The archived profile can be checked independently with `python -B -m unittest discover -s tests -p "test_*.py" -v`. [Benchmark method and native test results](docs/ARCHITECTURE.md)
