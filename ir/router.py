@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Choose a persisted OPC or build-gated native ET execution path."""
 
 from dataclasses import asdict, dataclass

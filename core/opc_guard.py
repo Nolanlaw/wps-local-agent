@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Check exact ZIP payload boundaries and OPC references before publication."""
 
 from collections import Counter

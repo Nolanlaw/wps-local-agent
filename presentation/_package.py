@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Slide order and local relationship imports for PresentationML edits."""
 
 from copy import deepcopy

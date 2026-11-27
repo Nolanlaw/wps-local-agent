@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Field refresh, pagination convergence and fixed-format Writer exports."""
 
 from pathlib import Path

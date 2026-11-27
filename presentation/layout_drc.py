@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Geometry-based slide diagnostics and slide image contact sheets."""
 
 from functools import lru_cache

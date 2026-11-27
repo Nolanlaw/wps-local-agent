@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Durable operation journal. Unknown outcomes require observed reconciliation."""
 
 from __future__ import annotations

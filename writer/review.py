@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Saved WordprocessingML revision review and comparison."""
 
 from copy import deepcopy

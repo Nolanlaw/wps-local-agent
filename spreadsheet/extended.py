@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Local worksheet edits for validation, formatting, outlines, protection and print."""
 
 from copy import deepcopy

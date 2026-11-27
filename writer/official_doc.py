@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Generate editable GB/T 9704-2012 office documents and thesis drafts."""
 
 from __future__ import annotations

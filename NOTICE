@@ -1,0 +1,11 @@
+WPS Local Agent
+Copyright 2026 Nolanlaw
+
+This product's standalone clean-room core (wps-core) and original source code
+are licensed under the Apache License, Version 2.0.
+It is an independent open-source project and is not affiliated with, endorsed by,
+or sponsored by Kingsoft Office Software Corporation Limited (WPS Office).
+WPS and WPS Office are trademarks of Kingsoft Office Software Corporation Limited.
+
+See THIRD_PARTY_NOTICES.md and SBOM-core.json for full dependency attributions
+and the strict isolation boundary for the optional archived legacy-compat profile.

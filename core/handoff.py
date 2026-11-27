@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Bind a plan to local files, stage its outputs, and journal their publication."""
 
 from contextlib import contextmanager

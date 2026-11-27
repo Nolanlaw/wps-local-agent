@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Presentation notes, SmartArt content and embedded media edits."""
 
 from copy import deepcopy

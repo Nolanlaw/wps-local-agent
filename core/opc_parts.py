@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Build a local OPC edit with explicit parts, relationships and content types."""
 
 from pathlib import PurePosixPath

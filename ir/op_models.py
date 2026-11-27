@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Typed parameters for the saved-file operation catalog."""
 
 from pathlib import Path

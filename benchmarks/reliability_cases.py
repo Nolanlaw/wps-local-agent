@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Exercise routing decisions, interrupted publication and runtime isolation."""
 
 from concurrent.futures import ThreadPoolExecutor

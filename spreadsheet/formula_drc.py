@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Diff saved formula errors, statically decidable expressions and dependencies."""
 
 from bisect import bisect_left, bisect_right

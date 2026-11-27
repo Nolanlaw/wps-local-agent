@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Apply page setup through ET to the host's private working copy."""
 
 from openpyxl.utils.cell import absolute_coordinate

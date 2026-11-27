@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Native ET block I/O, recalculation, pivot and export adapters."""
 
 from itertools import islice

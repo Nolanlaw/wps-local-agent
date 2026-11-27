@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Observe the real MCP wire contract and the two installed release profiles."""
 
 import asyncio

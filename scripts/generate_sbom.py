@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Generate or check the SPDX inventory for the installed WPS core profile."""
 
 import argparse

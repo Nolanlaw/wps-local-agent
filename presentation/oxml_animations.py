@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Compile event-relative animation trees and edit persisted PresentationML."""
 
 from copy import deepcopy

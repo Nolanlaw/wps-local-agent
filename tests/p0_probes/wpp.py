@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """WPP dual-button test with independent saved-OOXML and COM branches."""
 
 from hashlib import file_digest

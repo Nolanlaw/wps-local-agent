@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 /* Entry loaded by the WPS-generated host page. */
 (function (root) {
   "use strict";

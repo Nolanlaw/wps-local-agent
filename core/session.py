@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Optimistic disk and host version checks for one cooperating document session."""
 
 from dataclasses import dataclass

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """WPP and OFD scenarios graded using saved native objects and resources."""
 
 from io import BytesIO

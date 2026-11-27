@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Generate the text-and-page subset of GB/T 33190-2016."""
 
 import hashlib

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Extract saved values into new workbooks without round-tripping source packages."""
 
 from contextlib import ExitStack

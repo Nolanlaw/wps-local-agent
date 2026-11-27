@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Uniform dispatch for the four Office formats."""
 
 from pathlib import Path

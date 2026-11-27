@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Read-back checks for handoffs and opaque vendor parts."""
 
 from dataclasses import dataclass

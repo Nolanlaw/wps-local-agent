@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """The versioned request envelope shared by single writes and batch plans."""
 
 from typing import Annotated, Literal

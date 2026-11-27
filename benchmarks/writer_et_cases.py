@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Writer and ET scenarios graded against reopened document properties."""
 
 from collections import Counter

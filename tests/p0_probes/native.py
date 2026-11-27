@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Local Windows installation discovery and temporary native documents."""
 
 from contextlib import contextmanager

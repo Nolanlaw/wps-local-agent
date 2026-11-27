@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Read GB/T 33190 OFD package structure and declared signature coverage."""
 
 from pathlib import Path, PurePosixPath

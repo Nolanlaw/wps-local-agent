@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Standalone, local WPS stdio MCP server for saved-file office workflows."""
 
 import argparse

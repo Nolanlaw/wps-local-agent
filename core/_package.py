@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """ZIP member and XML helpers shared by the two package readers."""
 
 from pathlib import PurePosixPath

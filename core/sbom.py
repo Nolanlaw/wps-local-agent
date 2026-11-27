@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Inventory the pinned clean-room profile and its installed runtime dependencies."""
 
 import argparse
@@ -95,7 +95,7 @@ def make_sbom(*, created=None):
     project = "SPDXRef-WPSCore"
     packages = [{
         "name": "wps-core", "SPDXID": project, "versionInfo": "2.3.0", "downloadLocation": "NOASSERTION",
-        "filesAnalyzed": False, "licenseConcluded": "MIT", "licenseDeclared": "MIT",
+        "filesAnalyzed": False, "licenseConcluded": "Apache-2.0", "licenseDeclared": "Apache-2.0",
         "copyrightText": "NOASSERTION",
     }]
     relationships = [{"spdxElementId": "SPDXRef-DOCUMENT", "relationshipType": "DESCRIBES",

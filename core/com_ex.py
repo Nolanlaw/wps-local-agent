@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Separate native QI, Python wrapping and member semantics for WPS ApiEx."""
 
 from contextlib import contextmanager

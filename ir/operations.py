@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """The Phase 1 operation catalog and its exact parameter models."""
 
 from dataclasses import dataclass

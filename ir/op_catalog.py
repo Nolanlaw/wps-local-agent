@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Bilingual saved-file operations and the migration map for legacy commands."""
 
 from dataclasses import dataclass

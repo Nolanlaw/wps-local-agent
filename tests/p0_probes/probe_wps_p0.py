@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Run the three WPS P0 experiments on this Windows host."""
 
 import argparse

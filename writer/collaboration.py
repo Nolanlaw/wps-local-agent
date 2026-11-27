@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Native Word comments, content-control merge, watermark and protection."""
 
 import csv

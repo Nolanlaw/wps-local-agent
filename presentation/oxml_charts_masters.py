@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Editable combination charts, slide layout inventory, and internal navigation."""
 
 from copy import deepcopy

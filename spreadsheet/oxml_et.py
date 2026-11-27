@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Stream new ET reports and edit existing workbooks at worksheet-part level."""
 
 from contextlib import ExitStack

@@ -65,7 +65,7 @@ class ComplianceTests(unittest.TestCase):
 
         artifact = json.loads(MANIFEST.read_text(encoding="utf-8"))
         self.assertEqual(artifact, make_sbom(created=artifact["creationInfo"]["created"]))
-        self.assertEqual(artifact["packages"][0]["licenseDeclared"], "MIT")
+        self.assertEqual(artifact["packages"][0]["licenseDeclared"], "Apache-2.0")
         self.assertGreaterEqual(len(artifact["packages"]), 30)
         self.assertFalse(any("AGPL" in package["licenseDeclared"].upper() for package in artifact["packages"]))
         self.assertNotIn("wps-mcp", {package["name"].casefold() for package in artifact["packages"]})

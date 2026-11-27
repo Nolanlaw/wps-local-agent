@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Inspect and edit named parts of a saved WordprocessingML package."""
 
 from collections import Counter

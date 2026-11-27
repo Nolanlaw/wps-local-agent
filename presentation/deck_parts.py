@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Copy slide subgraphs and create PresentationML masters and layouts."""
 
 from pathlib import Path, PurePosixPath

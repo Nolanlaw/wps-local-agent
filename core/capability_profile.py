@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Persisted WPS observations, keyed by an exact four-component build number."""
 
 from dataclasses import asdict, dataclass, field
