@@ -1,0 +1,12 @@
+{
+  "schema": "wps-core-jsapi-experiment/v1",
+  "name": "wps-core-diagnostics",
+  "license": "MIT",
+  "version": "0.1.0",
+  "components": ["wps", "et", "wpp"],
+  "ribbon": "ribbon.xml",
+  "entry": "main.js",
+  "bridge": "js/bridge.js",
+  "publishTemplate": "publish.xml.template",
+  "commands": ["WpsCoreProbe"]
+}

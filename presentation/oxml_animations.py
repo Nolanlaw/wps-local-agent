@@ -24,6 +24,21 @@ P159 = "http://schemas.microsoft.com/office/powerpoint/2015/09/main"
 PRESETS = {
     "fade": (10, "entr", 0), "fly_in": (2, "entr", 4), "wipe": (22, "entr", 1),
     "zoom": (23, "entr", 16), "emphasis_pulse": (26, "emph", 0), "exit_fade": (10, "exit", 0),
+    "appear": (1, "entr", 0), "blinds": (3, "entr", 5), "box": (4, "entr", 16),
+    "checkerboard": (5, "entr", 5), "diamond": (8, "entr", 16), "dissolve": (9, "entr", 0),
+    "emphasis_grow": (6, "emph", 0), "emphasis_spin": (8, "emph", 0),
+    "emphasis_color": (19, "emph", 0), "exit_disappear": (1, "exit", 0),
+    "exit_fly": (2, "exit", 4), "exit_wipe": (22, "exit", 1), "exit_zoom": (23, "exit", 16),
+    "path_line": (2, "path", 0), "path_arc": (1, "path", 0), "path_circle": (4, "path", 0),
+}
+FILTERS = {"fade": "fade", "exit_fade": "fade", "wipe": "wipe(right)", "exit_wipe": "wipe(right)",
+           "blinds": "blinds(horizontal)", "box": "box(in)", "checkerboard": "checkerboard(across)",
+           "diamond": "diamond(in)", "dissolve": "dissolve"}
+PATHS = {
+    "path_line": "M 0 0 L 0.25 0 E",
+    "path_arc": "M 0 0 C 0.05 -0.16 0.20 -0.16 0.25 0 E",
+    "path_circle": ("M 0 0 C 0.06 0 0.11 0.05 0.11 0.11 C 0.11 0.17 0.06 0.22 0 0.22 "
+                    "C -0.06 0.22 -0.11 0.17 -0.11 0.11 C -0.11 0.05 -0.06 0 0 0 Z E"),
 }
 START_TYPES = {"onClick": "clickEffect", "withPrevious": "withEffect", "afterPrevious": "afterEffect"}
 
@@ -33,7 +48,7 @@ class AnimationStep(BaseModel):
 
     id: str = Field(min_length=1, max_length=128)
     shape_name: str = Field(min_length=1)
-    preset: Literal["fade", "fly_in", "wipe", "zoom", "emphasis_pulse", "exit_fade"] = "fade"
+    preset: Literal[*PRESETS] = "fade"
     start: Literal["onClick", "withPrevious", "afterPrevious"] = "onClick"
     trigger: str | None = None
     depends_on: list[str] = Field(default_factory=list)
@@ -133,29 +148,42 @@ def _effect(step, plan, ids):
     children = sub(row, "childTnLst")
     if group == "entr":
         _visibility(children, ids, target, True)
-    if step.preset in ("fade", "wipe", "exit_fade"):
+    if step.preset in FILTERS:
         effect = sub(children, "animEffect", transition="out" if group == "exit" else "in",
-                     filter="wipe(right)" if step.preset == "wipe" else "fade")
+                     filter=FILTERS[step.preset])
         _behavior(effect, ids, target, duration, fill="hold")
-        if group == "exit":
-            _visibility(children, ids, target, False, duration - 1)
-    elif step.preset == "fly_in":
+    elif step.preset in {"fly_in", "exit_fly"}:
         fly = sub(children, "anim", calcmode="lin", valueType="num")
         _behavior(fly, ids, target, duration, attribute="ppt_y")
         points = sub(fly, "tavLst")
-        for tick, value in ((0, "1+#ppt_h/2"), (100000, "#ppt_y")):
+        values = ("1+#ppt_h/2", "#ppt_y") if group == "entr" else ("#ppt_y", "1+#ppt_h/2")
+        for tick, value in zip((0, 100000), values):
             sub(sub(sub(points, "tav", tm=tick), "val"), "strVal", val=value)
-    else:
+    elif step.preset in {"zoom", "exit_zoom", "emphasis_pulse", "emphasis_grow"}:
         scale = sub(children, "animScale", zoomContents=1)
         _behavior(scale, ids, target, duration)
-        if step.preset == "zoom":
-            sub(scale, "from", x=1000, y=1000)
-            sub(scale, "to", x=100000, y=100000)
-        else:
-            scale.find("p:cBhvr/p:cTn", NS).set("autoRev", "1")
-            scale.find("p:cBhvr/p:cTn", NS).set("dur", str(max(1, duration // 2)))
-            sub(scale, "from", x=100000, y=100000)
-            sub(scale, "to", x=110000, y=110000)
+        start, end = {"zoom": (1000, 100000), "exit_zoom": (100000, 1000),
+                      "emphasis_pulse": (100000, 110000), "emphasis_grow": (100000, 150000)}[step.preset]
+        if step.preset == "emphasis_pulse":
+            time = scale.find("p:cBhvr/p:cTn", NS)
+            time.attrib.update({"autoRev": "1", "dur": str(max(1, duration // 2))})
+        sub(scale, "from", x=start, y=start)
+        sub(scale, "to", x=end, y=end)
+    elif step.preset == "emphasis_spin":
+        spin = sub(children, "animRot", by=21600000)
+        _behavior(spin, ids, target, duration, attribute="r")
+    elif step.preset == "emphasis_color":
+        color = sub(children, "animClr", clrSpc="rgb")
+        _behavior(color, ids, target, duration, attribute="fillcolor")
+        etree.SubElement(sub(color, "to"), f"{{{A}}}srgbClr", val="FFC000")
+    elif step.preset in PATHS:
+        motion = sub(children, "animMotion", path=PATHS[step.preset], origin="layout", pathEditMode="relative")
+        _behavior(motion, ids, target, duration)
+        names = sub(motion.find("p:cBhvr", NS), "attrNameLst")
+        for name in ("ppt_x", "ppt_y"):
+            sub(names, "attrName").text = name
+    if group == "exit":
+        _visibility(children, ids, target, False, 0 if step.preset == "exit_disappear" else duration - 1)
     return row
 
 

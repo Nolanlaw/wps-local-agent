@@ -1,0 +1,364 @@
+{
+  "format": 1,
+  "groups": {
+    "wps_components": [
+      "connect",
+      "detect"
+    ],
+    "wps_documents": [
+      "list",
+      "create",
+      "open",
+      "save",
+      "close",
+      "info",
+      "export_pdf",
+      "preview"
+    ],
+    "wps_et_charts": [
+      "list",
+      "add",
+      "configure",
+      "delete",
+      "export_png"
+    ],
+    "wps_et_conditional_formats": [
+      "list",
+      "add",
+      "update",
+      "delete"
+    ],
+    "wps_et_names": [
+      "list",
+      "set",
+      "read",
+      "delete"
+    ],
+    "wps_et_pivot_tables": [
+      "list",
+      "create",
+      "configure",
+      "refresh",
+      "read",
+      "delete"
+    ],
+    "wps_et_ranges": [
+      "read",
+      "write_values",
+      "write_formulas",
+      "format",
+      "merge",
+      "clear",
+      "edit_bands",
+      "sort",
+      "filter",
+      "clear_filter",
+      "find"
+    ],
+    "wps_et_sheets": [
+      "list",
+      "add",
+      "rename",
+      "delete",
+      "recalculate",
+      "freeze"
+    ],
+    "wps_et_tables": [
+      "list",
+      "create",
+      "read",
+      "resize",
+      "configure",
+      "unlist",
+      "delete"
+    ],
+    "wps_et_validation": [
+      "read",
+      "set",
+      "clear"
+    ],
+    "wps_ppt_animation": [
+      "copy",
+      "transition",
+      "add",
+      "list",
+      "remove",
+      "clear",
+      "update"
+    ],
+    "wps_ppt_annotations": [
+      "add_comment",
+      "comments",
+      "delete_comment",
+      "add_link",
+      "links",
+      "remove_link"
+    ],
+    "wps_ppt_app": [
+      "selection",
+      "set_view",
+      "info",
+      "window",
+      "set_window"
+    ],
+    "wps_ppt_charts": [
+      "add",
+      "set_data",
+      "get_data",
+      "format",
+      "format_axis",
+      "set_series",
+      "set_type"
+    ],
+    "wps_ppt_connectors": [
+      "add",
+      "format"
+    ],
+    "wps_ppt_document": [
+      "set_tag",
+      "tags",
+      "activate",
+      "templates",
+      "set_properties",
+      "properties"
+    ],
+    "wps_ppt_export": [
+      "shape",
+      "images",
+      "clipboard",
+      "preview"
+    ],
+    "wps_ppt_freeform": [
+      "build",
+      "nodes",
+      "move_node",
+      "insert_node",
+      "delete_node",
+      "set_editing",
+      "set_segment"
+    ],
+    "wps_ppt_history": [
+      "undo",
+      "redo",
+      "begin"
+    ],
+    "wps_ppt_layout": [
+      "align",
+      "distribute",
+      "get_size",
+      "set_size",
+      "background",
+      "flip",
+      "merge"
+    ],
+    "wps_ppt_media": [
+      "add",
+      "configure"
+    ],
+    "wps_ppt_pictures": [
+      "search_icons",
+      "crop",
+      "format",
+      "add_url",
+      "add_icon",
+      "add"
+    ],
+    "wps_ppt_placeholders": [
+      "list",
+      "get",
+      "set_text",
+      "designs",
+      "layouts",
+      "master"
+    ],
+    "wps_ppt_saved_animation": [
+      "add_triggered_fade",
+      "copy_triggered",
+      "add_triggered_sequence",
+      "copy_trigger_group"
+    ],
+    "wps_ppt_saved_animation_info": [
+      "inspect"
+    ],
+    "wps_ppt_saved_chart": [
+      "add_editable"
+    ],
+    "wps_ppt_saved_navigation": [
+      "set_link"
+    ],
+    "wps_ppt_sections": [
+      "add",
+      "list",
+      "manage"
+    ],
+    "wps_ppt_shapes": [
+      "select",
+      "lock_aspect_ratio",
+      "copy",
+      "group",
+      "ungroup",
+      "group_items",
+      "add",
+      "add_textbox",
+      "add_line",
+      "update",
+      "delete",
+      "duplicate",
+      "set_zorder",
+      "list",
+      "get"
+    ],
+    "wps_ppt_slides": [
+      "set_hidden",
+      "add",
+      "delete",
+      "duplicate",
+      "move",
+      "copy",
+      "list",
+      "get",
+      "set_notes",
+      "notes",
+      "goto"
+    ],
+    "wps_ppt_slideshow": [
+      "start",
+      "stop",
+      "next",
+      "previous",
+      "goto",
+      "status"
+    ],
+    "wps_ppt_smartart": [
+      "add",
+      "modify",
+      "options"
+    ],
+    "wps_ppt_style": [
+      "set_default",
+      "copy",
+      "apply"
+    ],
+    "wps_ppt_tables": [
+      "add",
+      "get_data",
+      "set_cell",
+      "set_data",
+      "merge",
+      "add_row",
+      "delete_row",
+      "add_column",
+      "delete_column",
+      "set_style",
+      "set_layout",
+      "split",
+      "set_borders"
+    ],
+    "wps_ppt_text": [
+      "set",
+      "get",
+      "format",
+      "format_range",
+      "paragraph",
+      "bullets",
+      "replace",
+      "frame",
+      "all",
+      "check"
+    ],
+    "wps_ppt_themes": [
+      "replace_font",
+      "fonts",
+      "set_fonts",
+      "apply",
+      "colors",
+      "set_colors",
+      "headers_footers"
+    ],
+    "wps_writer_bookmarks": [
+      "list",
+      "add",
+      "delete"
+    ],
+    "wps_writer_comments": [
+      "list",
+      "add",
+      "update",
+      "delete"
+    ],
+    "wps_writer_cross_references": [
+      "targets",
+      "insert",
+      "list",
+      "update",
+      "delete"
+    ],
+    "wps_writer_images": [
+      "add"
+    ],
+    "wps_writer_mail_merge": [
+      "inspect",
+      "field",
+      "connect",
+      "execute",
+      "disconnect"
+    ],
+    "wps_writer_notes": [
+      "list",
+      "add",
+      "update",
+      "delete"
+    ],
+    "wps_writer_pages": [
+      "sections",
+      "setup",
+      "read_header_footer",
+      "write_header_footer",
+      "insert_break"
+    ],
+    "wps_writer_revisions": [
+      "state",
+      "configure",
+      "list",
+      "accept",
+      "reject"
+    ],
+    "wps_writer_statistics": [
+      "read"
+    ],
+    "wps_writer_styles": [
+      "list",
+      "read",
+      "create",
+      "update",
+      "apply",
+      "delete"
+    ],
+    "wps_writer_tables": [
+      "list",
+      "read",
+      "add",
+      "write",
+      "change",
+      "delete",
+      "format_cell"
+    ],
+    "wps_writer_text": [
+      "read",
+      "paragraphs",
+      "insert",
+      "replace",
+      "delete",
+      "find",
+      "replace_matches",
+      "format"
+    ],
+    "wps_writer_toc": [
+      "list",
+      "add",
+      "update",
+      "delete"
+    ]
+  },
+  "source": "wps_compact_mcp.py / wps_search_tools"
+}

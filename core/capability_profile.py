@@ -79,6 +79,7 @@ class CapabilityProfile:
     interfaces: dict[str, InterfaceGate] = field(default_factory=dict)
     trigger: TriggerGate = field(default_factory=TriggerGate)
     publish_xml: Status = Status.NOT_RUN
+    et_native: dict[str, Status] = field(default_factory=dict)
 
     def __post_init__(self):
         _check_build(self.build)
@@ -88,6 +89,9 @@ class CapabilityProfile:
 
     def trigger_path(self, build: str) -> str:
         return "com" if build == self.build and self.trigger.allows_com else "saved_ooxml"
+
+    def allows_et(self, build: str, feature: str) -> bool:
+        return build == self.build and self.et_native.get(feature) == Status.PASSED
 
 
 class ProfileStore:
@@ -115,7 +119,8 @@ class ProfileStore:
             trigger = data["trigger"]
             trigger["status"] = Status(trigger["status"])
             trigger["parameters"] = tuple(trigger["parameters"])
-            return CapabilityProfile(build, interfaces, TriggerGate(**trigger), Status(data["publish_xml"]))
+            et_native = {name: Status(value) for name, value in data.get("et_native", {}).items()}
+            return CapabilityProfile(build, interfaces, TriggerGate(**trigger), Status(data["publish_xml"]), et_native)
         except (FileNotFoundError, OSError, AttributeError, KeyError, TypeError, ValueError):
             return empty
 

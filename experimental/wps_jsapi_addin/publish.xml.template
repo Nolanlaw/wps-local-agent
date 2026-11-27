@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jsplugins>
+  <jspluginonline name="wps-core-writer-diagnostics" type="wps" url="https://addons.example.invalid/wps-core/" enable=""/>
+  <jspluginonline name="wps-core-et-diagnostics" type="et" url="https://addons.example.invalid/wps-core/" enable=""/>
+  <jspluginonline name="wps-core-wpp-diagnostics" type="wpp" url="https://addons.example.invalid/wps-core/" enable=""/>
+</jsplugins>

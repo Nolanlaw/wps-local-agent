@@ -27,6 +27,9 @@ _KNOWN_NAMESPACES = (
     "http://purl.org/dc/",
 )
 _MANIFEST = "[Content_Types].xml"
+_RELATION_ATTRS = frozenset({"id", "embed", "link"})
+_DIAGRAM_REL_IDS = "{http://schemas.openxmlformats.org/drawingml/2006/diagram}relIds"
+_DIAGRAM_RELATION_ATTRS = _RELATION_ATTRS | {"dm", "lo", "qs", "cs"}
 
 
 class OpcViolation(ValueError):
@@ -147,17 +150,32 @@ def _is_unknown(namespace):
     return namespace and not namespace.startswith(_KNOWN_NAMESPACES)
 
 
-def _extensions(root):
+def _extensions(root, content_type):
     """Fingerprint extension payloads in XML parts which may be edited."""
     tree = root.getroottree()
     payloads = Counter()
+    comments = content_type == "application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml"
+    comments_ex = content_type == "application/vnd.ms-word.commentsExt+xml"
+    para_id = "{http://schemas.microsoft.com/office/word/2010/wordml}paraId"
+    extension_ns = "http://schemas.microsoft.com/office/word/2012/wordml"
     for node in root.iter():
         if not isinstance(node.tag, str):
             continue
         name = etree.QName(node)
-        if name.localname == "extLst" or node.tag == _tag(_MC, "AlternateContent") or _is_unknown(name.namespace):
+        supported_comment_node = comments_ex and name.namespace == extension_ns and (
+            (node is root and name.localname == "commentsEx")
+            or (node.getparent() is root and name.localname == "commentEx")
+        )
+        if (name.localname == "extLst" or node.tag == _tag(_MC, "AlternateContent")
+                or (_is_unknown(name.namespace) and not supported_comment_node)):
             payloads[(tree.getelementpath(node), etree.tostring(node, method="c14n"))] += 1
         for attr, value in node.attrib.items():
+            if (comments and attr == para_id and name.localname == "p"
+                    and name.namespace == "http://schemas.openxmlformats.org/wordprocessingml/2006/main"):
+                continue
+            if supported_comment_node and attr in {_tag(extension_ns, item)
+                                                   for item in ("paraId", "paraIdParent", "done")}:
+                continue
             attr_namespace = etree.QName(attr).namespace
             if _is_unknown(attr_namespace) or attr_namespace == _MC:
                 payloads[(tree.getelementpath(node), attr, value)] += 1
@@ -182,15 +200,22 @@ def _inspect(path):
             root = read_xml(archive, name)
             ids = graph.get(name, set())
             for node in root.iter():
+                relation_attrs = _DIAGRAM_RELATION_ATTRS if node.tag == _DIAGRAM_REL_IDS else _RELATION_ATTRS
                 for attr, value in node.attrib.items():
                     qname = etree.QName(attr)
-                    if (qname.namespace in _OFFICE_RELS and qname.localname in {"id", "embed", "link"}
+                    if (qname.namespace in _OFFICE_RELS and qname.localname in relation_attrs
                             and value and value not in ids):
                         raise OpcViolation(f"{name} uses missing relationship {value!r}")
-            extension_payloads = _extensions(root)
+            extension_payloads = _extensions(root, content_type)
             if extension_payloads:
                 extensions[name] = extension_payloads
     return hashes, content_types, protected_rels, extensions
+
+
+def verify_opc(path):
+    hashes, _, protected, extensions = _inspect(path)
+    return {"valid": True, "parts": len(hashes), "protected_relationships": len(protected),
+            "parts_with_extension_markup": len(extensions)}
 
 
 def assert_local_edit(

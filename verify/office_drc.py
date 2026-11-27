@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+from core.opc_guard import verify_opc
 
 from ofd.ofd_engine import inspect_and_verify_ofd
 from presentation.layout_drc import LayoutOptions, layout_drc
@@ -77,4 +78,6 @@ def verify_office(path, *, baseline=None, options=None, font_file=None):
         if options:
             raise ValueError("OFD structure verification has no options")
         report = inspect_and_verify_ofd(path)
+    if component != "ofd":
+        report["opc"] = verify_opc(path)
     return {"component": component, **report}

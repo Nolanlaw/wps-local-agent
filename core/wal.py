@@ -161,10 +161,11 @@ class Ledger:
         with closing(self._connect()) as db:
             return self._get(db, operation_key)
 
-    def history(self, operation_key: str) -> list[dict]:
+    def history(self, operation_key: str, *, offset=0, limit=None) -> list[dict]:
         with closing(self._connect()) as db:
             rows = db.execute(
-                "SELECT * FROM events WHERE operation_key=? ORDER BY revision", (operation_key,),
+                "SELECT * FROM events WHERE operation_key=? ORDER BY revision LIMIT ? OFFSET ?",
+                (operation_key, -1 if limit is None else limit, offset),
             )
             return [dict(row) | {"evidence": json.loads(row["evidence"])} for row in rows]
 
@@ -215,6 +216,15 @@ class Ledger:
             if not current.cancel_requested:
                 self._update(db, current, State.NEEDS_RECONCILE, "request_cancel", "null", cancel=True)
             return CancelResult.RECONCILE_REQUIRED
+
+    def checkpoint(self, operation_key: str, evidence: dict) -> Operation:
+        """Record a verified, private candidate before starting another unit of work."""
+        encoded = canonical_json(evidence)
+        with self._write() as db:
+            current = self._get(db, operation_key)
+            if current is None or current.state != State.APPLYING or current.cancel_requested:
+                raise InvalidTransition("Checkpoint requires an active job without a cancellation request")
+            return self._update(db, current, State.APPLYING, "checkpoint", encoded)
 
     def reconcile(self, operation: Operation, outcome: State, *, evidence: dict) -> Operation:
         """Record a checked outcome after interruption or completed cancellation cleanup."""

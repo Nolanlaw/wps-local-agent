@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Standalone, local stdio MCP server for the WPS Phase 1 core."""
+"""Standalone, local WPS stdio MCP server for saved-file office workflows."""
 
 import argparse
 from base64 import b64encode
@@ -20,15 +20,18 @@ from core.handoff import Handoff, PlanFailure
 from core.native_host import ATTESTED_BUILD, HostFailure, installed_wps
 from core.session import SessionConflict, disk_token
 from core.wal import LedgerConflict
-from ir.operations import ROUTES, discover
+from ir.op_catalog import ALIASES, ROUTES, discover, ofd_page, ofd_window
 from ir.plan_schema import OperationKey, WpsOperation, WpsOpPlan
-from ofd.ofd_engine import inspect_and_verify_ofd
+from presentation.document_features import list_notes, list_smartart
 from presentation.layout_drc import contact_sheet_png
 from presentation.oxml_animations import inspect_animations
 from presentation.oxml_charts_masters import inspect_combo_chart, inspect_masters
+from spreadsheet.extended import audit_pivots, inspect_sheet_features
 from spreadsheet.oxml_et import inspect_workbook
 from verify.office_drc import component_for, verify_office
+from writer.collaboration import list_comments
 from writer.oxml_writer import inspect_writer
+from writer.review import list_revisions
 
 
 READ = {"readOnlyHint": True, "openWorldHint": False}
@@ -62,32 +65,17 @@ async def _thread(function, *args, **kwargs):
     return await to_thread.run_sync(partial(_protected, function, *args, **kwargs))
 
 
-def _ofd_page(report, *, offset=0, limit=30):
-    index = 0
-    documents = []
-    for document in report["documents"]:
-        pages = []
-        for page in document["pages"]:
-            if offset <= index < offset + limit:
-                text = page["text"]
-                pages.append({**page, "text": text[:2000], "text_chars": len(text), "index": index + 1})
-            index += 1
-        documents.append({**document, "pages": pages, "page_count": len(document["pages"]),
-                          "templates": [{**item, "text": item["text"][:500]} for item in document["templates"]]})
-    return {**report, "documents": documents, "text": report["text"][:2000], "text_chars": len(report["text"]),
-            "next_offset": offset + limit if index > offset + limit else None}
-
-
 def build_server(root):
     service = Handoff(root)
     scope = service.scope
     server = MCPServer(
         "wps-core",
-        version="1.0.0",
+        version="2.3.0",
         instructions=(
             "Discover operations by Chinese or English terms. Request one operation schema by its exact name. "
             "Paths refer to the local root reported by wps_status. Use new output filenames. "
             "Every write has a stable operation_key. One plan can use outputs of earlier operations. "
+            "Reference local CSV or JSON in the operation parameters for large datasets. "
             "expected_revision refers to the WAL job revision (0 for a new key). "
             "Use wps_inspect and wps_verify_and_preview to reopen and check the saved artifact."
         ),
@@ -95,15 +83,16 @@ def build_server(root):
 
     @server.tool(annotations=READ)
     def wps_status() -> CallToolResult:
-        """Report the local root, Phase 1 components and installed native build evidence."""
+        """Report the local root, operation counts and installed native build evidence."""
         native = {}
         for kind in ("writer", "et"):
             found = installed_wps(kind)
             native[kind] = {"registered": found is not None, "build": found[1] if found else None,
                             "p0_profile_matches": bool(found and found[1] == ATTESTED_BUILD)}
+        reads = sum(route.read_only for route in ROUTES.values())
         return _result({"service": "wps-core", "plan_version": 1, "root": str(scope.root),
                 "components": ["writer", "et", "wpp", "ofd"], "tool_groups": 7,
-                "registered_tools": 8, "write_operations": len(ROUTES), "native": native,
+                "registered_tools": 8, "write_operations": len(ROUTES) - reads, "read_operations": reads, "native": native,
                 "animation_authority": "saved_ooxml",
                 "native_export_policy": {"et_ofd": "disabled", "wpp_locked": "disabled",
                                          "writer_ofd_save_format": 25, "writer_pdf_export_format": 17}})
@@ -111,13 +100,15 @@ def build_server(root):
     @server.tool(annotations=READ)
     async def wps_discover_ops(query: str = "", component: Literal["writer", "et", "wpp", "ofd"] | None = None,
                                operation: str | None = None, offset: int = 0, limit: int = 12,
-                               language: Literal["zh", "en"] = "zh") -> CallToolResult:
-        """Find write operations by 中文/English keywords, or fetch one exact params schema."""
+                               language: Literal["zh", "en"] = "zh", compatibility: bool = False) -> CallToolResult:
+        """Search read/write operation contracts or discover legacy command mappings."""
         return await _thread(discover, query=query, component=component, operation=operation,
-                             offset=offset, limit=limit, language=language)
+                             offset=offset, limit=limit, language=language, compatibility=compatibility)
 
     @server.tool(annotations=READ)
-    async def wps_inspect(path: str, view: Literal["default", "animations", "masters", "combo_chart"] = "default",
+    async def wps_inspect(path: str, view: Literal["default", "animations", "masters", "combo_chart",
+                                                  "revisions", "comments", "features", "pivots",
+                                                  "smartart", "notes"] = "default",
                           slide: int | None = None, sheet: str | None = None, shape_name: str | None = None,
                           offset: int = 0, limit: int = 30) -> CallToolResult:
         """Inspect the saved file with a revision hash and a bounded paragraph, row, or page window."""
@@ -126,15 +117,28 @@ def build_server(root):
                 raise ValueError("Use offset >= 0 and limit between 1 and 200")
             local = scope.path(path)
             component = component_for(local)
-            if component != "wpp" and view != "default":
-                raise ValueError("The selected view requires a presentation")
+            allowed = {"writer": {"default", "revisions", "comments"}, "et": {"default", "features", "pivots"},
+                       "wpp": {"default", "animations", "masters", "combo_chart", "smartart", "notes"},
+                       "ofd": {"default"}}
+            if view not in allowed[component]:
+                raise ValueError(f"The selected view is unavailable for {component}")
             before = disk_token(local)
+            paging = {"offset": offset, "limit": limit}
             if component == "writer":
-                data = inspect_writer(local, offset=offset, limit=limit)
+                handler = {"default": inspect_writer, "revisions": list_revisions, "comments": list_comments}[view]
+                data = handler(local, **paging)
             elif component == "et":
-                data = inspect_workbook(local, sheet=sheet, offset=offset, limit=limit)
+                if view == "pivots":
+                    data = audit_pivots(local, **paging)
+                else:
+                    handler = inspect_sheet_features if view == "features" else inspect_workbook
+                    data = handler(local, sheet=sheet, **paging)
             elif component == "ofd":
-                data = _ofd_page(inspect_and_verify_ofd(local), offset=offset, limit=limit)
+                data = ofd_window(local, **paging)
+            elif view == "smartart":
+                data = list_smartart(local, slide=1 if slide is None else slide, shape_name=shape_name, **paging)
+            elif view == "notes":
+                data = list_notes(local, slide=slide, **paging)
             elif view == "animations":
                 data = inspect_animations(local, 1 if slide is None else slide)
             elif view == "combo_chart":
@@ -150,15 +154,18 @@ def build_server(root):
         return await _thread(inspect)
 
     @server.tool(annotations=WRITE)
-    async def wps_execute_op(operation_key: OperationKey, operation: WpsOperation,
+    async def wps_execute_op(operation: WpsOperation, operation_key: OperationKey | None = None,
                              expected_revision: int | None = None) -> CallToolResult:
-        """Stage, verify and publish one operation. Replay the same payload with the same key."""
-        return await _thread(lambda: service.apply(WpsOpPlan(operation_key=operation_key, operations=[operation],
-                                                             expected_revision=expected_revision)))
+        """Read one scoped saved file or run a write with a stable operation key."""
+        route = ROUTES.get(ALIASES.get(operation.op, operation.op))
+        if route is not None and route.read_only:
+            return await _thread(service.read, operation)
+        return await _thread(lambda: service.apply(WpsOpPlan(
+            operation_key=operation_key, operations=[operation], expected_revision=expected_revision)))
 
     @server.tool(annotations=WRITE)
     async def wps_apply_plan(plan: WpsOpPlan) -> CallToolResult:
-        """Stage each operation in order, verify all artifacts, and publish new files with a WAL receipt."""
+        """Stage ordered operations, optionally resume checkpoints, and publish verified files with a WAL receipt."""
         return await _thread(service.apply, plan)
 
     @server.tool(annotations=READ)
@@ -172,7 +179,7 @@ def build_server(root):
             report = verify_office(local, baseline=scope.path(baseline) if baseline else None, options=options,
                                    font_file=scope.path(font_file) if font_file else None)
             if report["component"] == "ofd":
-                report = _ofd_page(report, limit=12)
+                report = ofd_page(report, limit=12)
             png = None
             if page_images:
                 if report["component"] != "wpp" or len(page_images) > 30:
@@ -187,9 +194,11 @@ def build_server(root):
         return await _thread(verify)
 
     @server.tool(annotations=READ)
-    async def wps_job_status(operation_key: OperationKey) -> CallToolResult:
-        """Read journal state, revision, cancellation intent and publication history by key."""
-        return await _thread(service.status, operation_key)
+    async def wps_job_status(operation_key: OperationKey, offset: int = 0, limit: int = 50,
+                             artifact_offset: int = 0, artifact_limit: int = 100) -> CallToolResult:
+        """Read job state and page through the journal or published artifacts."""
+        return await _thread(service.status, operation_key, offset=offset, limit=limit,
+                             artifact_offset=artifact_offset, artifact_limit=artifact_limit)
 
     @server.tool(annotations={**WRITE, "destructiveHint": True})
     async def wps_job_cancel(operation_key: OperationKey) -> CallToolResult:

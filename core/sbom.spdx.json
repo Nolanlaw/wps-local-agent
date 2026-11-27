@@ -1,0 +1,1032 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "wps-core-2.3.0-win32-AMD64-64bit",
+  "documentNamespace": "https://wps-core.example.invalid/spdx/7ab8e5d77bad71785c4a7d7b",
+  "creationInfo": {
+    "creators": [
+      "Tool: wps-core-sbom"
+    ],
+    "created": "2026-11-27T03:19:41Z"
+  },
+  "documentDescribes": [
+    "SPDXRef-WPSCore"
+  ],
+  "comment": "Runtime Python wheel dependency closure for CPython 3.12.3 on win32-AMD64-64bit. Bundled notices are referenced from wheels. Host applications, operating-system libraries and test-only packages are outside this inventory.",
+  "packages": [
+    {
+      "name": "wps-core",
+      "SPDXID": "SPDXRef-WPSCore",
+      "versionInfo": "2.3.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "annotated-types",
+      "SPDXID": "SPDXRef-PyPI-annotated-types",
+      "versionInfo": "0.8.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/annotated-types@0.8.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: annotated_types-0.8.0.dist-info/licenses/LICENSE (sha256:_hBJiEsaDZNCkB6I4H8ykl0ksxIdmXK2poBfuYJLCV0)"
+    },
+    {
+      "name": "anyio",
+      "SPDXID": "SPDXRef-PyPI-anyio",
+      "versionInfo": "4.16.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/anyio@4.16.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: anyio-4.16.0.dist-info/licenses/LICENSE (sha256:U2GsncWPLvX9LpsJxoKXwX8ElQkJu8gCO9uC6s8iwrA)"
+    },
+    {
+      "name": "attrs",
+      "SPDXID": "SPDXRef-PyPI-attrs",
+      "versionInfo": "26.1.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/attrs@26.1.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: attrs-26.1.0.dist-info/licenses/LICENSE (sha256:iCEVyV38KvHutnFPjsbVy8q_Znyv-HKfQkINpj9xTp8)"
+    },
+    {
+      "name": "cffi",
+      "SPDXID": "SPDXRef-PyPI-cffi",
+      "versionInfo": "2.1.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT-0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/cffi@2.1.1"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: cffi-2.1.1.dist-info/licenses/LICENSE (sha256:W6JN3FcGf5JJrdZEw6_EGl1tw34jQz73Wdld83Cwr2M)"
+    },
+    {
+      "name": "click",
+      "SPDXID": "SPDXRef-PyPI-click",
+      "versionInfo": "8.5.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/click@8.5.1"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: click-8.5.1.dist-info/licenses/LICENSE.txt (sha256:morRBqOU6FO_4h9C9OctWSgZoigF2ZG18ydQKSkrZY0)"
+    },
+    {
+      "name": "comtypes",
+      "SPDXID": "SPDXRef-PyPI-comtypes",
+      "versionInfo": "1.5.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/comtypes@1.5.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: comtypes-1.5.0.dist-info/licenses/LICENSE.txt (sha256:Oxdn8BCYC0aSayO_Cvzl1y8zWe5eKye6ynG5tCCas4M)"
+    },
+    {
+      "name": "cryptography",
+      "SPDXID": "SPDXRef-PyPI-cryptography",
+      "versionInfo": "50.0.2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0 OR BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/cryptography@50.0.2"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: cryptography-50.0.2.dist-info/licenses/LICENSE (sha256:Pgx8CRqUi4JTO6mP18u0BDLW8amsv4X1ki0vmak65rs), cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE (sha256:qsc7MUj20dcRHbyjIJn2jSbGRMaBOuHk8F9leaomY_4), cryptography-50.0.2.dist-info/licenses/LICENSE.BSD (sha256:YCxMdILeZHndLpeTzaJ15eY9dz2s0eymiSMqtwCPtPs)"
+    },
+    {
+      "name": "et_xmlfile",
+      "SPDXID": "SPDXRef-PyPI-et-xmlfile",
+      "versionInfo": "2.0.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/et-xmlfile@2.0.0"
+        }
+      ],
+      "comment": "License declaration from installed distribution metadata."
+    },
+    {
+      "name": "h11",
+      "SPDXID": "SPDXRef-PyPI-h11",
+      "versionInfo": "0.16.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/h11@0.16.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: h11-0.16.0.dist-info/licenses/LICENSE.txt (sha256:N9tbuFkm2yikJ6JYZ_ELEjIAOuob5pzLhRE4rbjm82E)"
+    },
+    {
+      "name": "httpcore2",
+      "SPDXID": "SPDXRef-PyPI-httpcore2",
+      "versionInfo": "2.16.2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/httpcore2@2.16.2"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: httpcore2-2.16.2.dist-info/licenses/LICENSE.md (sha256:xN8SXIB7BhNQHpQ6XJJJbdEdLBZgTOOWCXqN3jljBNk)"
+    },
+    {
+      "name": "httpx2",
+      "SPDXID": "SPDXRef-PyPI-httpx2",
+      "versionInfo": "2.16.2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/httpx2@2.16.2"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: httpx2-2.16.2.dist-info/licenses/LICENSE.md (sha256:fn1tuvf-Fg05_W6E_QLDPKuWvL6jTTaZjVRbzrShnDA)"
+    },
+    {
+      "name": "idna",
+      "SPDXID": "SPDXRef-PyPI-idna",
+      "versionInfo": "3.20",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/idna@3.20"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: idna-3.20.dist-info/licenses/LICENSE.md (sha256:GppPDj1HmickDd1ZqRN6ZqtKD539yMphiMwL_YUYfwQ)"
+    },
+    {
+      "name": "jsonschema",
+      "SPDXID": "SPDXRef-PyPI-jsonschema",
+      "versionInfo": "4.26.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/jsonschema@4.26.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: jsonschema-4.26.0.dist-info/licenses/COPYING (sha256:T5KgFaE8TRoEC-8BiqE0MLTxvHO0Gxa7hGw0Z2bedDk)"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "SPDXID": "SPDXRef-PyPI-jsonschema-specifications",
+      "versionInfo": "2025.9.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/jsonschema-specifications@2025.9.1"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING (sha256:QtzWNJX4e063x3V6-jebtVpT-Ur9el9lfZrfVyNuUVw)"
+    },
+    {
+      "name": "lxml",
+      "SPDXID": "SPDXRef-PyPI-lxml",
+      "versionInfo": "6.1.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/lxml@6.1.3"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: lxml-6.1.3.dist-info/licenses/LICENSE.txt (sha256:58POjXYzGwEBzEZ5CrQ5WOqQo2S8-WLth2PVqBg0Dmk), lxml-6.1.3.dist-info/licenses/LICENSES.txt (sha256:32gsZo3mUyFne15IYdykEoqLrYBn8jCVbp2j-YWz05g)"
+    },
+    {
+      "name": "mcp",
+      "SPDXID": "SPDXRef-PyPI-mcp",
+      "versionInfo": "2.3.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/mcp@2.3.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: mcp-2.3.0.dist-info/licenses/LICENSE (sha256:XhPbvB0SD8KgPOzefJFCSuLX3hG2PVje0vRDHiYe5Q0)"
+    },
+    {
+      "name": "mcp-types",
+      "SPDXID": "SPDXRef-PyPI-mcp-types",
+      "versionInfo": "2.3.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/mcp-types@2.3.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: mcp_types-2.3.0.dist-info/licenses/LICENSE (sha256:XhPbvB0SD8KgPOzefJFCSuLX3hG2PVje0vRDHiYe5Q0)"
+    },
+    {
+      "name": "openpyxl",
+      "SPDXID": "SPDXRef-PyPI-openpyxl",
+      "versionInfo": "3.1.5",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/openpyxl@3.1.5"
+        }
+      ],
+      "comment": "License declaration from installed distribution metadata."
+    },
+    {
+      "name": "opentelemetry-api",
+      "SPDXID": "SPDXRef-PyPI-opentelemetry-api",
+      "versionInfo": "1.45.2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/opentelemetry-api@1.45.2"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: opentelemetry_api-1.45.2.dist-info/licenses/LICENSE (sha256:xx0jnfkXJvxRnG63LTGOxlggYnIysveWIZ6H3PNdCrQ)"
+    },
+    {
+      "name": "pillow",
+      "SPDXID": "SPDXRef-PyPI-pillow",
+      "versionInfo": "13.0.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT-CMU",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pillow@13.0.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: pillow-13.0.0.dist-info/licenses/LICENSE (sha256:mI_-irNICw9OmgqycCv_1z2ftrRxmAQ_s7oQGmL6wjY)"
+    },
+    {
+      "name": "pycparser",
+      "SPDXID": "SPDXRef-PyPI-pycparser",
+      "versionInfo": "3.12",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pycparser@3.12"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: pycparser-3.12.dist-info/licenses/LICENSE (sha256:Cp54FWrouWyvG08RrC30JLg94pc2-edXYwVIpicv35A)"
+    },
+    {
+      "name": "pydantic",
+      "SPDXID": "SPDXRef-PyPI-pydantic",
+      "versionInfo": "2.14.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pydantic@2.14.3"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: pydantic-2.14.3.dist-info/licenses/LICENSE (sha256:qeGG88oWte74QxjnpwFyE1GgDLe4rjpDlLZ7SeNSnvM)"
+    },
+    {
+      "name": "pydantic_core",
+      "SPDXID": "SPDXRef-PyPI-pydantic-core",
+      "versionInfo": "2.50.4",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pydantic-core@2.50.4"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: pydantic_core-2.50.4.dist-info/licenses/LICENSE (sha256:--f2FfGNE1wHAA5ahjJdsn9Cx3KWme8WasH3o_RYa_Q)"
+    },
+    {
+      "name": "PyJWT",
+      "SPDXID": "SPDXRef-PyPI-pyjwt",
+      "versionInfo": "2.15.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pyjwt@2.15.1"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst (sha256:klzkNGECnu2_VY7At89_xLBF3vUSDruXk3xwgUBxzwc), pyjwt-2.15.1.dist-info/licenses/LICENSE (sha256:eXp6ICMdTEM-nxkR2xcx0GtYKLmPSZgZoDT3wPVvXOU)"
+    },
+    {
+      "name": "python-docx",
+      "SPDXID": "SPDXRef-PyPI-python-docx",
+      "versionInfo": "1.2.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/python-docx@1.2.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: python_docx-1.2.0.dist-info/licenses/LICENSE (sha256:dlLyceRtDVM-ncRj87X8vcrPTWqcjWtVTRXv0PN_YTI)"
+    },
+    {
+      "name": "python-multipart",
+      "SPDXID": "SPDXRef-PyPI-python-multipart",
+      "versionInfo": "0.0.34",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/python-multipart@0.0.34"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: python_multipart-0.0.34.dist-info/licenses/LICENSE.txt (sha256:z8d0m5b2O9McPEK1xHG_dWgUBT6EfBDz6wA0F7xSPTA)"
+    },
+    {
+      "name": "python-pptx",
+      "SPDXID": "SPDXRef-PyPI-python-pptx",
+      "versionInfo": "1.0.2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/python-pptx@1.0.2"
+        }
+      ],
+      "comment": "License declaration from installed distribution metadata."
+    },
+    {
+      "name": "pywin32",
+      "SPDXID": "SPDXRef-PyPI-pywin32",
+      "versionInfo": "312",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "PSF-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/pywin32@312"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: pywin32-312.dist-info/licenses/adodbapi/license.txt (sha256:XqLyPH8AwwBrrPJnGD6BbY1LbclepXpN2w_4HebYcZ4), pywin32-312.dist-info/licenses/com/License.txt (sha256:-tOcGPw4JfonjbHIb9Us-I18Uls8L794F_o4PLrk1CM), pywin32-312.dist-info/licenses/com/win32comext/mapi/src/MAPIStubLibrary/LICENSE (sha256:HEz0TS-4vy0QIU1tqAzJ4FUCgkzERg81vkx7y0zeU9o), pywin32-312.dist-info/licenses/isapi/README.txt (sha256:QTg7zJXtuBONNwd65Uv9y9Kjt3v3RahSmpwWEUbiIwM), pywin32-312.dist-info/licenses/pythonwin/License.txt (sha256:p02CbvskLbCHuFA0jiCrv9WRtR4ggfIEhzUpCROHKSQ), pywin32-312.dist-info/licenses/pythonwin/Scintilla/License.txt (sha256:V-x5u-q0_Rz3Rgp61FDSqwFHGBBFmurp515MZrRyCV8), pywin32-312.dist-info/licenses/pythonwin/pywin/idle/LICENSE.txt (sha256:oPoee4pCMAVWheeWVIrAhKbA7qOVKUV0CTu6cu_ZGRs), pywin32-312.dist-info/licenses/win32/License.txt (sha256:p02CbvskLbCHuFA0jiCrv9WRtR4ggfIEhzUpCROHKSQ)"
+    },
+    {
+      "name": "referencing",
+      "SPDXID": "SPDXRef-PyPI-referencing",
+      "versionInfo": "0.37.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/referencing@0.37.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: referencing-0.37.0.dist-info/licenses/COPYING (sha256:QtzWNJX4e063x3V6-jebtVpT-Ur9el9lfZrfVyNuUVw)"
+    },
+    {
+      "name": "rpds-py",
+      "SPDXID": "SPDXRef-PyPI-rpds-py",
+      "versionInfo": "2026.9.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/rpds-py@2026.9.1"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: rpds_py-2026.9.1.dist-info/licenses/LICENSE (sha256:i8tyyC6ornSAIpPEHZOtfVFDQAGwrkWmA6WvD1B67go)"
+    },
+    {
+      "name": "sse-starlette",
+      "SPDXID": "SPDXRef-PyPI-sse-starlette",
+      "versionInfo": "3.7.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/sse-starlette@3.7.1"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: sse_starlette-3.7.1.dist-info/licenses/AUTHORS (sha256:wv9j0uzxKLvairGyAWgwpdoSQgL7uXFoaFu5lGrtPxo), sse_starlette-3.7.1.dist-info/licenses/LICENSE (sha256:gK9r_Mvr0sFNSquWaVyrmVDhdxkMyA9e-BnpmZaIPo4)"
+    },
+    {
+      "name": "starlette",
+      "SPDXID": "SPDXRef-PyPI-starlette",
+      "versionInfo": "1.10.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/starlette@1.10.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: starlette-1.10.0.dist-info/licenses/LICENSE.md (sha256:3LlWd6AiQCQxh-lk-UGEfRmxeCHPmeWvrmhPqzKMGb8)"
+    },
+    {
+      "name": "truststore",
+      "SPDXID": "SPDXRef-PyPI-truststore",
+      "versionInfo": "0.10.5",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/truststore@0.10.5"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: truststore-0.10.5.dist-info/licenses/LICENSE (sha256:M757fo-k_Rmxdg4ajtimaL2rhSyRtpLdQUJLy3Jan8o)"
+    },
+    {
+      "name": "typing_extensions",
+      "SPDXID": "SPDXRef-PyPI-typing-extensions",
+      "versionInfo": "4.16.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "PSF-2.0",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/typing-extensions@4.16.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: typing_extensions-4.16.0.dist-info/licenses/LICENSE (sha256:Oy-B_iHRgcSZxZolbI4ZaEVdZonSaaqFNzv7avQdo78)"
+    },
+    {
+      "name": "typing-inspection",
+      "SPDXID": "SPDXRef-PyPI-typing-inspection",
+      "versionInfo": "0.4.5",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/typing-inspection@0.4.5"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: typing_inspection-0.4.5.dist-info/licenses/LICENSE (sha256:gEtZsl8sMb0nj5ICoZrkmjlFqiZkOH4tChKMfKzGHsM)"
+    },
+    {
+      "name": "uvicorn",
+      "SPDXID": "SPDXRef-PyPI-uvicorn",
+      "versionInfo": "0.54.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/uvicorn@0.54.0"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: uvicorn-0.54.0.dist-info/licenses/LICENSE.md (sha256:7-Gs8-YvuZwoiw7HPlp3O3Jo70Mg_nV-qZQhTktjw3E)"
+    },
+    {
+      "name": "xlsxwriter",
+      "SPDXID": "SPDXRef-PyPI-xlsxwriter",
+      "versionInfo": "3.3.4",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "BSD-2-Clause",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/xlsxwriter@3.3.4"
+        }
+      ],
+      "comment": "Wheel license notices from RECORD: xlsxwriter-3.3.4.dist-info/licenses/LICENSE.txt (sha256:ec06iLZezZmW9Lv7fzrfCnXfNmqh07u3_hULnkPVtMc)"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-WPSCore"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-anyio",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-idna"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-anyio",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-cffi",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-pycparser"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-cryptography",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-cffi"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-httpcore2",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-h11"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-httpcore2",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-truststore"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-httpx2",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-anyio"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-httpx2",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-httpcore2"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-httpx2",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-idna"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-httpx2",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-truststore"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-httpx2",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-jsonschema",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-attrs"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-jsonschema",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-jsonschema-specifications"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-jsonschema",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-referencing"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-jsonschema",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-rpds-py"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-jsonschema-specifications",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-referencing"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-anyio"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-httpx2"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-jsonschema"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-mcp-types"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-opentelemetry-api"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-pydantic"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-pyjwt"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-python-multipart"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-pywin32"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-sse-starlette"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-starlette"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-inspection"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-uvicorn"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp-types",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-pydantic"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-mcp-types",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-openpyxl",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-et-xmlfile"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-opentelemetry-api",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-pydantic",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-annotated-types"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-pydantic",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-pydantic-core"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-pydantic",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-pydantic",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-inspection"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-pydantic-core",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-pyjwt",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-cryptography"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-python-docx",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-lxml"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-python-docx",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-python-pptx",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-lxml"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-python-pptx",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-pillow"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-python-pptx",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-python-pptx",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-xlsxwriter"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-referencing",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-attrs"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-referencing",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-rpds-py"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-referencing",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-sse-starlette",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-anyio"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-sse-starlette",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-starlette"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-starlette",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-anyio"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-starlette",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-typing-inspection",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-typing-extensions"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-uvicorn",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-click"
+    },
+    {
+      "spdxElementId": "SPDXRef-PyPI-uvicorn",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-h11"
+    },
+    {
+      "spdxElementId": "SPDXRef-WPSCore",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-comtypes"
+    },
+    {
+      "spdxElementId": "SPDXRef-WPSCore",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-lxml"
+    },
+    {
+      "spdxElementId": "SPDXRef-WPSCore",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-mcp"
+    },
+    {
+      "spdxElementId": "SPDXRef-WPSCore",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-openpyxl"
+    },
+    {
+      "spdxElementId": "SPDXRef-WPSCore",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-pillow"
+    },
+    {
+      "spdxElementId": "SPDXRef-WPSCore",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-pydantic"
+    },
+    {
+      "spdxElementId": "SPDXRef-WPSCore",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-python-docx"
+    },
+    {
+      "spdxElementId": "SPDXRef-WPSCore",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-python-pptx"
+    },
+    {
+      "spdxElementId": "SPDXRef-WPSCore",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-pywin32"
+    },
+    {
+      "spdxElementId": "SPDXRef-WPSCore",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-PyPI-xlsxwriter"
+    }
+  ]
+}

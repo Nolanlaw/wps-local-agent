@@ -1,4 +1,4 @@
-# P1 clean-room profile. requirements.txt is the legacy-compat profile
+# Standalone clean-room profile. requirements.txt is the legacy-compat profile
 # (AGPL-3.0-only wps-mcp). The two legacy MCP entry modules use that profile.
 lxml==6.1.3
 mcp==2.3.0
